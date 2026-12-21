@@ -1,12 +1,21 @@
-<svg width="330" height="334" viewBox="0 0 330 334" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="&#235;&#167;&#136;&#235;&#172;&#180;&#235;&#166;&#172; &#194;&#183; &#235;&#180;&#137;&#237;&#136;&#172;&#236;&#151;&#144; &#235;&#139;&#180;&#234;&#184;&#176; (&#236;&#160;&#145;&#236;&#150;&#180; &#235;&#132;&#163;&#234;&#184;&#176;)">
-<g id="&#235;&#167;&#136;&#235;&#172;&#180;&#235;&#166;&#172; &#226;&#145;&#162; &#235;&#180;&#137;&#237;&#136;&#172;&#236;&#151;&#144; &#236;&#143;&#153;">
-<g id="&#235;&#180;&#137;&#237;&#136;&#172; &#236;&#149;&#158;&#236;&#163;&#188;&#235;&#168;&#184;&#235;&#139;&#136;">
-<path id="Vector" d="M2 118C53 156.733 104.033 195.967 155.1 235.7C103.967 265.9 52.9333 296.667 2 328C2.26667 258.067 2.26667 188.067 2 118Z" fill="#F6EEDF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="#1F2B45"/>
-<path id="Vector_2" d="M328 118C277.067 157.267 226.033 196.5 174.9 235.7C226.367 266.233 277.4 297 328 328C328.4 257.267 328.4 187.267 328 118Z" fill="#F6EEDF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="#1F2B45"/>
-<path id="Vector_3" d="M2 328C56 288 110.333 247.967 165 207.9C218.867 248.3 273.2 288.333 328 328C219 327.6 110.333 327.6 2 328Z" fill="#FFFDF8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="#1F2B45"/>
-<path id="Vector_4" d="M2 328C110.8 327.933 219.467 327.933 328 328" stroke-width="1.6" stroke="#1F2B45"/>
+<svg width="360" height="360" viewBox="0 0 360 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="A &#235;&#180;&#137;&#237;&#136;&#172; &#235;&#146;&#183;&#235;&#169;&#180; &#194;&#183; &#235;&#141;&#174;&#234;&#176;&#156; &#236;&#151;&#180;&#235;&#166;&#188; (AI)" clip-path="url(#clip0_7_32)">
+<g id="Generated illustration">
+<g id="left-side-flap">
+<path id="Vector_5" d="M49 157C78 177 124 211 163 237L58 287C51.3333 287.667 48 284.667 48 278C49 237 47 196 49 157Z" fill="#F6EEDF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke="#1F2B45"/>
+</g>
+<g id="right-side-flap">
+<path id="Vector_6" d="M311 157C277 181 235 212 197 237L302 287C308.667 287.667 312 284.667 312 278C311 234 313 196 311 157Z" fill="#F6EEDF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke="#1F2B45"/>
+</g>
+<g id="bottom-flap">
+<path id="Vector_7" d="M50 283C78 263 119 235 163 207C173.667 199.667 184.333 199.667 195 207C237 234 279 264 310 283C309.333 288.333 306.333 291 301 291C222 290 138 293 59 291C53.6667 291 50.6667 288.333 50 283Z" fill="#FFFDF8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="#1F2B45"/>
+<path id="Vector_8" d="M61 282C87 264 119 242 145 225M215 225C246 246 271 264 297 282" stroke-width="1.1" stroke-linecap="round" stroke="#1F2B45"/>
 </g>
 </g>
 </g>
+<defs>
+<clipPath id="clip0_7_32">
+<rect width="360" height="360" fill="white"/>
+</clipPath>
+</defs>
 </svg>

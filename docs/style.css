@@ -175,15 +175,17 @@ hr.dash { border: 0; border-top: 1px dashed var(--edge); margin: 24px 0 0; }
 .fx-stage { position: relative; flex: none; width: 390px; height: 420px; transform: scale(var(--fx-scale, 1)); }
 .fx-part, .fx-closed { position: absolute; display: block; max-width: none; opacity: 0; }
 
-/* 봉투 부품 — 손그림판(22:125). AI판 A~D(28:181~184)로 바꿀 때는 assets/seal/ 파일과 이 블록의 위치·크기만 바꾼다. */
-.part-letter   { left: 32.5px; top: 36px;  width: 312px; height: 341px; z-index: 6; }  /* ① 편지지 (글은 .fx-lines) */
-.part-c        { left: 30px;   top: 50px;  width: 340px; height: 212px; z-index: 5; }  /* C 세 번 접히는 편지지 */
-.part-d        { left: 55px;   top: 130px; width: 280px; height: 112px; z-index: 2; }  /* D 접힌 편지지 (③ 자리) */
-.part-a-back   { left: 30px;   top: 62px;  width: 330px; height: 334px; z-index: 1; }  /* A 봉투 뒷면 · 덮개 열림 */
-.part-a-pocket { left: 30px;   top: 62px;  width: 330px; height: 334px; z-index: 3; }  /* A 앞주머니 (편지지를 덮는 층) */
-.fx-closed     { left: 14.4px; top: 130px; width: 350px; height: 240px; z-index: 4; }  /* B 닫힌 봉투 묶음 */
-.part-b-back   { left: 0;      top: 0;     width: 350px; height: 240px; }               /* B 봉투 뒷면 · 덮개 닫힘 */
-.part-b-seal   { left: 132.6px; top: 107.9px; width: 64px; height: 64px; }              /* B 실링 「민」 */
+/* 봉투 부품 — Figma AI판 A~D(28:181~184), 편지지만 손그림판(22:125).
+   부품을 바꿀 때는 assets/seal/ 파일과 이 블록(위치·크기·이동 거리)만 고친다. 손그림판 값은 커밋 6d2aad4. */
+.fx-stage { --env-low: 290px; --d-lift: -58px; --d-sink: 12px; }   /* ② 봉투가 머무는 높이 · ② 접힌 편지지 자리 · ③ 들어가는 깊이 */
+.part-letter   { left: 32.5px; top: 36px;    width: 312px; height: 341px; z-index: 6; }  /* ① 편지지 (글은 .fx-lines) */
+.part-c        { left: -51.4px; top: -35.5px; width: 476px; height: 364px; z-index: 5; }  /* C 세 번 접히는 편지지 (1.4배: 펼친 편지지와 폭 맞춤) */
+.part-d        { left: 35px;   top: 136.5px; width: 320px; height: 140px; z-index: 2; }  /* D 접힌 편지지 (③ 자리) */
+.part-a-back   { left: 15px;   top: 26.5px;  width: 360px; height: 360px; z-index: 1; }  /* A 봉투 뒷면 · 덮개 열림 */
+.part-a-pocket { left: 15px;   top: 26.5px;  width: 360px; height: 360px; z-index: 3; }  /* A 앞주머니 (편지지를 덮는 층) */
+.fx-closed     { left: 24px;   top: 129.8px; width: 342px; height: 237.5px; z-index: 4; } /* B 닫힌 봉투 묶음 (0.95배) */
+.part-b-back   { left: 0; top: 0; width: 100%; height: 100%; }                            /* B 봉투 뒷면 · 덮개 닫힘 */
+.part-b-seal   { left: 0; top: 0; width: 100%; height: 100%; transform-origin: 49.7% 58.4%; }  /* B 실링(같은 판 크기, 실링 중심 기준으로 튐) */
 
 .part-letter img { display: block; width: 312px; height: 341px; }
 .fx-lines { position: absolute; left: 53px; top: 34px; width: 226px; transform: rotate(2deg); transform-origin: 0 0; color: var(--ink); }
@@ -202,12 +204,12 @@ hr.dash { border: 0; border-top: 1px dashed var(--edge); margin: 24px 0 0; }
 .fx.s2 .part-c { opacity: 1; }
 .fx.s2b .part-c { opacity: 0; transform: scaleY(.5); }
 .part-a-back, .part-a-pocket { opacity: 1; transform: translateY(120vh); transition: transform .8s var(--ease-out), opacity .3s; }
-.fx.s2 .part-a-back, .fx.s2 .part-a-pocket { transform: translateY(298px); }   /* Figma ② 자리(y 560) */
-.part-d { transform: translate(5px, -30px) scaleY(.7); transition: opacity .3s, transform .35s var(--ease-out); }
-.fx.s2b .part-d { opacity: 1; transform: translate(5px, -30px); }
+.fx.s2 .part-a-back, .fx.s2 .part-a-pocket { transform: translateY(var(--env-low)); }   /* Figma ② 자리 */
+.part-d { transform: translateY(var(--d-lift)) scaleY(.7); transition: opacity .3s, transform .35s var(--ease-out); }
+.fx.s2b .part-d { opacity: 1; transform: translateY(var(--d-lift)); }
 /* ③ 2.2~2.95초: 봉투가 마저 올라오고, 접힌 편지지가 봉투 속으로 미끄러져 들어감 */
 .fx.s3 .part-a-back, .fx.s3 .part-a-pocket { transform: none; transition: transform .5s cubic-bezier(.4, 0, .2, 1); }
-.fx.s3 .part-d { transform: translateY(44px); transition: transform .65s cubic-bezier(.5, 0, .3, 1); }
+.fx.s3 .part-d { transform: translateY(var(--d-sink)); transition: transform .65s cubic-bezier(.5, 0, .3, 1); }
 /* ④ 2.95~4.0초: 덮개가 닫히고(실링), 봉투가 뒤집히며 위로 올라감 */
 .fx.s4 .part-a-back, .fx.s4 .part-a-pocket, .fx.s4 .part-d { opacity: 0; transition: opacity .3s; }
 .fx-closed { transform: scaleY(1.04); transition: opacity .3s, transform .45s ease-in; }

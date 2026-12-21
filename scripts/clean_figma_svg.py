@@ -15,6 +15,7 @@ PATTERNS = [
     ("섹션 흰 바탕", re.compile(r'^<path d="[^"]*" fill="white"/>$')),
     ("섹션 그림자", re.compile(r'^<path d="[^"]*" fill="black" fill-opacity="0.1"/>$')),
     ("프레임 종이색", re.compile(r'^<rect width="390" height="844" transform="translate\([^)]*\)" fill="#F5F0E6"/>$')),
+    ("내보낸 프레임 자체 종이색", re.compile(r'^<rect width="[\d.]+" height="[\d.]+" fill="#F5F0E6"/>$')),
 ]
 
 

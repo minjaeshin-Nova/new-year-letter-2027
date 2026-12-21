@@ -9,6 +9,14 @@
   <meta name="theme-color" content="#F5F0E6">
   <meta property="og:title" content="새해 편지 보낼게요">
   <meta property="og:description" content="민재가 손으로 쓴 새해 인사를 우편으로 보내 드려요.">
+  <!-- 카카오톡·링크 미리보기(이미지는 절대 주소). 카드 원본은 scripts/og/ -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://minjaeshin-nova.github.io/new-year-letter-2027/">
+  <meta property="og:image" content="https://minjaeshin-nova.github.io/new-year-letter-2027/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="편지봉투 그림과 「새해 편지 보낼게요」 손글씨">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
@@ -170,18 +178,19 @@
 </main>
 
 <!-- 마무리 · 봉투에 담기(접어 넣기, Figma 22:125). 저장 성공 뒤에만, 동작 줄이기면 건너뜀.
-     부품 그림은 assets/seal/ — 손그림판. AI판 A~D(Figma 28:181~184)로 바꿀 때는 파일과 style.css 「봉투 부품」 블록의 위치·크기만 바꾼다.
-     A = a-back-open + a-pocket(편지지를 덮는 앞주머니 층) · B = b-back-closed + b-seal · C = c-letter-folding · D = d-letter-folded -->
+     부품 그림은 assets/seal/ — Figma AI판 A~D(28:181~184, 12/21 노바 요청으로 손그림판에서 바꿈). 편지지(letter-paper)만 손그림판(22:125).
+     손그림판으로 되돌릴 때는 커밋 6d2aad4의 assets/seal/ 파일과 style.css 「봉투 부품」 블록 값을 가져온다.
+     A = a-back-open + a-pocket(A에서 앞주머니 레이어를 떼어 냄) · B = b-back-closed + b-seal(B에서 실링 레이어를 떼어 냄) · C = c-letter-folding · D = d-letter-folded -->
 <div class="fx" id="fx" aria-hidden="true" hidden>
   <div class="fx-stage">
-    <img class="fx-part part-a-back" src="assets/seal/a-back-open.svg" width="330" height="334" alt="">
-    <img class="fx-part part-d" src="assets/seal/d-letter-folded.svg" width="280" height="112" alt="">
-    <img class="fx-part part-a-pocket" src="assets/seal/a-pocket.svg" width="330" height="334" alt="">
+    <img class="fx-part part-a-back" src="assets/seal/a-back-open.svg" width="360" height="360" alt="">
+    <img class="fx-part part-d" src="assets/seal/d-letter-folded.svg" width="320" height="140" alt="">
+    <img class="fx-part part-a-pocket" src="assets/seal/a-pocket.svg" width="360" height="360" alt="">
     <div class="fx-closed">
-      <img class="fx-part part-b-back" src="assets/seal/b-back-closed.svg" width="350" height="240" alt="">
-      <img class="fx-part part-b-seal" src="assets/seal/b-seal.svg" width="64" height="64" alt="">
+      <img class="fx-part part-b-back" src="assets/seal/b-back-closed.svg" width="360" height="250" alt="">
+      <img class="fx-part part-b-seal" src="assets/seal/b-seal.svg" width="360" height="250" alt="">
     </div>
-    <img class="fx-part part-c" src="assets/seal/c-letter-folding.svg" width="340" height="212" alt="">
+    <img class="fx-part part-c" src="assets/seal/c-letter-folding.svg" width="340" height="260" alt="">
     <div class="fx-part part-letter">
       <img src="assets/seal/letter-paper.svg" width="312" height="341" alt="">
       <div class="fx-lines hand">

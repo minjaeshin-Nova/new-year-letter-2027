@@ -16,7 +16,8 @@ try {
   await send('Page.navigate', { url });
   await wait(5000);
   console.log('마감 안내:', await ev(`document.getElementById('deadline').textContent`));
-  await ev(`(()=>{const s=(i,v)=>{document.getElementById(i).value=v};s('name','테스트 페이지');s('postal','03154');s('address','서울 종로구 종로 1');s('detail','2층');document.getElementById('consent').checked=true;})()`);
+  await ev(`(()=>{const s=(i,v)=>{document.getElementById(i).value=v};s('name','테스트 페이지');s('postal','03154');s('address','서울 종로구 종로 1');s('detail','2층');s('note','테스트');document.getElementById('consent').checked=true;})()`);
+  await ev(`document.getElementById('start').click()`);
   await wait(1000);
   await ev(`document.getElementById('submit').click()`);
   for (let i = 0; i < 20; i++) { await wait(1000); const st = await ev(`JSON.stringify({done:!document.getElementById('done').hidden, err:document.getElementById('error').hidden?'':document.getElementById('error').textContent})`); const o = JSON.parse(st); if (o.done || o.err) { console.log('결과:', st); break; } }

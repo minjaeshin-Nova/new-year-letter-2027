@@ -3,91 +3,114 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>2027 새해 편지</title>
-  <meta name="description" content="손으로 쓴 새해 인사를 우편으로 보내 드려요. 받을 주소를 남겨 주세요.">
+  <title>새해 편지 보낼게요</title>
+  <meta name="description" content="민재가 손으로 쓴 새해 인사를 우편으로 보내 드려요. 받을 주소를 알려 주세요.">
   <meta name="robots" content="noindex">
-  <meta property="og:title" content="2027 새해 편지">
-  <meta property="og:description" content="손으로 쓴 새해 인사를 우편으로 보내 드려요.">
+  <meta name="theme-color" content="#F5F0E6">
+  <meta property="og:title" content="새해 편지 보낼게요">
+  <meta property="og:description" content="민재가 손으로 쓴 새해 인사를 우편으로 보내 드려요.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
-  <header class="shell topbar">
-    <div class="eyebrow">PERSONAL POST · 2027</div>
-    <a href="#apply" class="eyebrow">편지 신청하기 ↗</a>
-  </header>
+<main class="stage">
 
-  <section class="shell hero">
-    <div>
-      <div class="eyebrow">A LITTLE SOMETHING FOR THE NEW YEAR</div>
-      <h1>새해 편지,<br>한 통 보낼게요.</h1>
-      <p>2027년을 맞아 고마운 사람들에게 손으로 쓴 새해 인사를 우편으로 보내려고 해요. 받고 싶다면 아래에 주소를 남겨 주세요.</p>
-      <a href="#apply" class="btn">주소 남기기 <span aria-hidden="true">↗</span></a>
-      <div class="note" style="margin-top:18px">한 장 한 장 직접 써서 보내요.</div>
+  <!-- 1단계: 첫 화면 -->
+  <section class="step step-intro" id="step-intro" aria-labelledby="intro-title">
+    <div class="col intro">
+      <h1 class="hand title" id="intro-title">새해 편지<br>보낼게요</h1>
+      <p class="lead">고마운 분들께 손으로 쓴 새해 인사를 보내려고 해요. 받고 싶으시면 주소를 알려 주세요.</p>
+      <p class="hand sign">— 민재</p>
+      <p class="deadline-wrap">
+        <span class="deadline" id="deadline" hidden></span>
+        <svg class="scribble" viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5 C40 2 80 6 120 4 S180 3 198 5"/></svg>
+      </p>
+      <button class="btn btn-ink" type="button" id="start">주소 알려 주기</button>
+      <p class="closed" id="closed" hidden>신청이 끝났어요. 주소를 바꾸거나 더할 일은 민재에게 직접 알려 주세요.</p>
     </div>
-    <div class="paper-art" role="img" aria-label="새해 인사 엽서 그림">
-      <div class="card-shadow"></div>
-      <div class="postcard">
-        <div class="stamp">POST<br>2027</div>
-        <div class="wish">새해에는<br>다정한 날이<br>더 많기를.</div>
-        <div class="signature">A note from me to you · 2027</div>
+
+    <div class="col scene" aria-hidden="true">
+      <img class="desk" src="assets/minjae-desk.svg" width="300" height="220" alt="">
+      <div class="bubble">
+        <svg class="cloud" viewBox="-2 -2 124 104" width="120" height="100"><path d="M30 18 C38 4 60 2 70 12 C82 2 104 8 106 26 C120 32 120 56 108 64 C112 82 92 94 78 86 C70 98 46 98 40 86 C24 94 6 82 10 66 C-2 58 0 36 14 30 C14 22 22 16 30 18 Z"/></svg>
+        <svg class="trail" viewBox="0 0 30 34" width="30" height="34"><circle cx="22" cy="6" r="5"/><circle cx="10" cy="20" r="3.5"/><circle cx="3" cy="30" r="2.2"/></svg>
+        <div class="faces">
+          <img src="assets/friend-1.svg" width="62" height="71" alt="">
+          <img src="assets/friend-2.svg" width="62" height="71" alt="">
+          <img src="assets/friend-3.svg" width="62" height="71" alt="">
+          <img src="assets/friend-4.svg" width="62" height="71" alt="">
+        </div>
       </div>
+    </div>
+
+    <div class="peek" aria-hidden="true">
+      <div class="envelope-head">
+        <div><span class="from-label">보내는 사람</span><span class="hand from-name">민재</span></div>
+        <span class="stamp-slot">우표</span>
+      </div>
+      <span class="to-label">받는 사람</span>
     </div>
   </section>
 
-  <section class="section" id="apply">
-    <div class="shell">
-      <div class="eyebrow">THE POSTAL LIST</div>
-      <h2>받을 주소를<br>알려 주세요.</h2>
-      <p class="section-intro">남겨 주신 주소로 연말에 편지를 부칠게요. 링크를 받은 분이라면 누구나 신청할 수 있어요.</p>
-      <p class="deadline" id="deadline" hidden></p>
+  <!-- 2단계: 주소 쓰기 -->
+  <section class="step step-form" id="step-form" aria-labelledby="form-title" hidden>
+    <div class="col">
+      <div class="topbar">
+        <button type="button" class="link-back" id="back">← 처음으로</button>
+        <h2 class="hand" id="form-title" tabindex="-1">받을 주소 쓰기</h2>
+      </div>
 
-      <div class="form-card">
-        <div class="success" id="done" hidden>
-          <div class="check">✓</div>
-          <div class="eyebrow">YOU’RE ON THE LIST</div>
-          <h2>고마워요.</h2>
-          <p class="section-intro">신청을 받았어요. 새해 첫 주쯤 우편함을 한번 열어 봐 주세요.</p>
+      <div class="envelope" id="envelope">
+        <div class="envelope-head">
+          <div><span class="from-label">보내는 사람</span><span class="hand from-name">민재</span></div>
+          <span class="stamp-slot">우표
+            <svg class="postmark" viewBox="0 0 168 92" width="168" height="92" aria-hidden="true"><use href="#postmark"/></svg>
+          </span>
         </div>
-
-        <div class="success" id="closed" hidden>
-          <div class="eyebrow">CLOSED</div>
-          <h2>신청이 마감됐어요.</h2>
-          <p class="section-intro">관심 가져 줘서 고마워요. 주소를 바꾸거나 더할 일이 있으면 링크를 보낸 사람에게 직접 알려 주세요.</p>
-        </div>
+        <p class="when">12월 27~29일에 부쳐요.</p>
 
         <form id="form" novalidate>
+          <p class="to-label">받는 사람</p>
+
           <div class="field">
-            <label for="name">받는 분 이름 *</label>
+            <label for="name">받는 분 이름 <span class="tag req">필수</span></label>
             <input id="name" name="name" required maxlength="60" autocomplete="name" placeholder="봉투에 쓸 이름">
           </div>
 
           <div class="field">
-            <label for="postal">우편번호 *</label>
+            <label for="address">주소 <span class="tag req">필수</span></label>
             <div class="addr-row">
-              <input id="postal" name="postal_code" required inputmode="numeric" maxlength="5" pattern="\d{5}" autocomplete="postal-code" placeholder="주소 찾기로 넣어 주세요">
-              <button type="button" class="btn btn-outline" id="find-address">주소 찾기</button>
+              <input id="address" name="address" required maxlength="200" autocomplete="address-line1" placeholder="주소 찾기로 넣어 주세요">
+              <button type="button" class="btn btn-line" id="find-address">주소 찾기</button>
             </div>
           </div>
 
           <div class="field">
-            <label for="address">주소 *</label>
-            <input id="address" name="address" required maxlength="200" autocomplete="address-line1" placeholder="도로명 주소">
+            <label for="detail">상세 주소 <span class="tag req">필수</span></label>
+            <input id="detail" name="address_detail" required maxlength="200" autocomplete="address-line2" placeholder="동·호수, 층">
+          </div>
+
+          <div class="field field-postal">
+            <label for="postal">우편번호 <span class="tag req">필수</span></label>
+            <div class="postal-boxes">
+              <span class="pbox" aria-hidden="true"></span><span class="pbox" aria-hidden="true"></span><span class="pbox" aria-hidden="true"></span><span class="pbox" aria-hidden="true"></span><span class="pbox" aria-hidden="true"></span>
+              <input id="postal" name="postal_code" required inputmode="numeric" maxlength="5" pattern="\d{5}" autocomplete="postal-code" aria-describedby="postal-hint">
+            </div>
+            <span class="sr-only" id="postal-hint">숫자 5자리. 주소 찾기를 쓰면 저절로 채워져요.</span>
           </div>
 
           <div class="field">
-            <label for="detail">상세 주소 *</label>
-            <input id="detail" name="address_detail" required maxlength="200" autocomplete="address-line2" placeholder="동·호수, 층 등">
+            <label for="note">민재와 올해 가장 기억에 남는 순간 <span class="tag req">필수</span></label>
+            <textarea id="note" name="note" required maxlength="500" rows="3" placeholder="짧게 적어도 좋아요"></textarea>
           </div>
 
+          <hr class="dash">
+
           <div class="field">
-            <label for="phone">연락처 <span class="hint">(선택) 배송 문제가 있을 때만 연락할게요</span></label>
+            <label for="phone">연락처 <span class="tag">선택 · 배송 문제가 있을 때만 연락해요</span></label>
             <input id="phone" name="phone" type="tel" maxlength="30" autocomplete="tel" placeholder="010-0000-0000">
-          </div>
-
-          <div class="field">
-            <label for="note">한마디 <span class="hint">(선택)</span></label>
-            <textarea id="note" name="note" maxlength="500" placeholder="새해에 전하고 싶은 말이 있다면…"></textarea>
           </div>
 
           <div class="hp" aria-hidden="true">
@@ -97,21 +120,62 @@
 
           <label class="consent">
             <input type="checkbox" id="consent" required>
-            <span>편지를 보내기 위해 이름·주소(필수)와 연락처·한마디(선택)를 받아요. 편지 발송 말고는 쓰지 않고, 발송을 마친 뒤 30일 안에(늦어도 2027년 1월 31일까지) 모두 지워요. 동의해야 신청할 수 있어요. *</span>
+            <span class="check" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3.5 10.5 L8 15 L16.5 4.5"/></svg></span>
+            <span class="consent-text">
+              <strong>개인정보를 받는 데 동의해요 (필수)</strong>
+              이름·주소·올해 기억(필수)과 연락처(선택)를 편지 보내는 데만 쓰고, 발송 뒤 30일 안에(늦어도 1월 31일) 지워요. 동의하지 않으셔도 되지만, 그러면 편지를 보낼 수 없어요.
+            </span>
           </label>
 
           <p class="error" id="error" role="alert" hidden></p>
-          <button class="btn btn-block" type="submit" id="submit">신청하기 ↗</button>
-          <p class="note" style="margin-top:14px">주소는 이 편지를 보내는 데만 써요. 보내기 전에 한 번 더 확인해 주세요.</p>
+          <button class="btn btn-ink btn-block" type="submit" id="submit">주소 보내기</button>
         </form>
       </div>
     </div>
   </section>
 
-  <footer>
-    <div class="shell"><span>2027 NEW YEAR LETTER</span><span>궁금한 점은 링크를 보낸 사람에게 물어봐 주세요.</span></div>
-  </footer>
+  <!-- 3단계: 신청 완료 -->
+  <section class="step step-done" id="done" aria-labelledby="done-title" hidden>
+    <div class="col">
+      <div class="envelope envelope-sent">
+        <div class="envelope-head">
+          <div><span class="from-label">보내는 사람</span><span class="hand from-name">민재</span></div>
+          <span class="stamp-slot">우표
+            <svg class="postmark is-on" viewBox="0 0 168 92" width="168" height="92" aria-hidden="true"><use href="#postmark"/></svg>
+          </span>
+        </div>
+        <p class="to-label">받는 사람</p>
+        <p class="hand to-name" id="done-name"></p>
+        <div class="postal-boxes is-static" id="done-postal" aria-hidden="true">
+          <span class="pbox"></span><span class="pbox"></span><span class="pbox"></span><span class="pbox"></span><span class="pbox"></span>
+        </div>
+      </div>
+      <div class="done-copy">
+        <h2 class="hand title-sm" id="done-title" tabindex="-1">고마워요.</h2>
+        <p class="lead">주소 잘 받았어요. 12월 27~29일에 부치니, 새해 첫 주쯤 우편함을 열어 보세요.</p>
+        <p class="hand sign">— 민재</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="col foot">궁금한 점은 민재에게 물어봐 주세요.</footer>
 </main>
+
+<!-- 소인 그림(제출 성공 때 우표 자리에 찍힘) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="postmark" viewBox="0 0 168 92">
+    <g fill="none" stroke="#C4372C">
+      <circle cx="46" cy="46" r="43" stroke-width="2.5"/>
+      <circle cx="46" cy="46" r="35" stroke-width="1"/>
+      <path stroke-width="2.5" d="M96 32 Q105 26 114 32 T132 32 T150 32 T168 32 M96 46 Q105 40 114 46 T132 46 T150 46 T168 46 M96 60 Q105 54 114 60 T132 60 T150 60 T168 60"/>
+    </g>
+    <g fill="#C4372C" font-family="'Noto Sans KR', sans-serif" text-anchor="middle">
+      <text x="46" y="33" font-size="10" font-weight="700">서울</text>
+      <text x="46" y="51" font-size="13" font-weight="700">26.12.27</text>
+      <text x="46" y="66" font-size="9" font-weight="500">새해 편지</text>
+    </g>
+  </symbol>
+</svg>
 
 <script src="https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
 <script src="config.js"></script>

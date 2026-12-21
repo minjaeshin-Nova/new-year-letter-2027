@@ -1,0 +1,5 @@
+archive/
+outbox/
+.DS_Store
+*.csv
+HANDOFF.md

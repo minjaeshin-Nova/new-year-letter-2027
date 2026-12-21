@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2027 새해 편지</title>
+  <meta name="description" content="손으로 쓴 새해 인사를 우편으로 보내 드려요. 받을 주소를 남겨 주세요.">
+  <meta name="robots" content="noindex">
+  <meta property="og:title" content="2027 새해 편지">
+  <meta property="og:description" content="손으로 쓴 새해 인사를 우편으로 보내 드려요.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header class="shell topbar">
+    <div class="eyebrow">PERSONAL POST · 2027</div>
+    <a href="#apply" class="eyebrow">편지 신청하기 ↗</a>
+  </header>
+
+  <section class="shell hero">
+    <div>
+      <div class="eyebrow">A LITTLE SOMETHING FOR THE NEW YEAR</div>
+      <h1>새해 편지,<br>한 통 보낼게요.</h1>
+      <p>2027년을 맞아 고마운 사람들에게 손으로 쓴 새해 인사를 우편으로 보내려고 해요. 받고 싶다면 아래에 주소를 남겨 주세요.</p>
+      <a href="#apply" class="btn">주소 남기기 <span aria-hidden="true">↗</span></a>
+      <div class="note" style="margin-top:18px">한 장 한 장 직접 써서 보내요.</div>
+    </div>
+    <div class="paper-art" role="img" aria-label="새해 인사 엽서 그림">
+      <div class="card-shadow"></div>
+      <div class="postcard">
+        <div class="stamp">POST<br>2027</div>
+        <div class="wish">새해에는<br>다정한 날이<br>더 많기를.</div>
+        <div class="signature">A note from me to you · 2027</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="apply">
+    <div class="shell">
+      <div class="eyebrow">THE POSTAL LIST</div>
+      <h2>받을 주소를<br>알려 주세요.</h2>
+      <p class="section-intro">남겨 주신 주소로 연말에 편지를 부칠게요. 링크를 받은 분이라면 누구나 신청할 수 있어요.</p>
+      <p class="deadline" id="deadline" hidden></p>
+
+      <div class="form-card">
+        <div class="success" id="done" hidden>
+          <div class="check">✓</div>
+          <div class="eyebrow">YOU’RE ON THE LIST</div>
+          <h2>고마워요.</h2>
+          <p class="section-intro">신청을 받았어요. 새해 첫 주쯤 우편함을 한번 열어 봐 주세요.</p>
+        </div>
+
+        <div class="success" id="closed" hidden>
+          <div class="eyebrow">CLOSED</div>
+          <h2>신청이 마감됐어요.</h2>
+          <p class="section-intro">관심 가져 줘서 고마워요. 주소를 바꾸거나 더할 일이 있으면 링크를 보낸 사람에게 직접 알려 주세요.</p>
+        </div>
+
+        <form id="form" novalidate>
+          <div class="field">
+            <label for="name">받는 분 이름 *</label>
+            <input id="name" name="name" required maxlength="60" autocomplete="name" placeholder="봉투에 쓸 이름">
+          </div>
+
+          <div class="field">
+            <label for="postal">우편번호 *</label>
+            <div class="addr-row">
+              <input id="postal" name="postal_code" required inputmode="numeric" maxlength="5" pattern="\d{5}" autocomplete="postal-code" placeholder="주소 찾기로 넣어 주세요">
+              <button type="button" class="btn btn-outline" id="find-address">주소 찾기</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="address">주소 *</label>
+            <input id="address" name="address" required maxlength="200" autocomplete="address-line1" placeholder="도로명 주소">
+          </div>
+
+          <div class="field">
+            <label for="detail">상세 주소 *</label>
+            <input id="detail" name="address_detail" required maxlength="200" autocomplete="address-line2" placeholder="동·호수, 층 등">
+          </div>
+
+          <div class="field">
+            <label for="phone">연락처 <span class="hint">(선택) 배송 문제가 있을 때만 연락할게요</span></label>
+            <input id="phone" name="phone" type="tel" maxlength="30" autocomplete="tel" placeholder="010-0000-0000">
+          </div>
+
+          <div class="field">
+            <label for="note">한마디 <span class="hint">(선택)</span></label>
+            <textarea id="note" name="note" maxlength="500" placeholder="새해에 전하고 싶은 말이 있다면…"></textarea>
+          </div>
+
+          <div class="hp" aria-hidden="true">
+            <label for="website">웹사이트</label>
+            <input id="website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+
+          <label class="consent">
+            <input type="checkbox" id="consent" required>
+            <span>편지를 보내기 위해 이름·주소(필수)와 연락처·한마디(선택)를 받아요. 편지 발송 말고는 쓰지 않고, 발송을 마친 뒤 30일 안에(늦어도 2027년 1월 31일까지) 모두 지워요. 동의해야 신청할 수 있어요. *</span>
+          </label>
+
+          <p class="error" id="error" role="alert" hidden></p>
+          <button class="btn btn-block" type="submit" id="submit">신청하기 ↗</button>
+          <p class="note" style="margin-top:14px">주소는 이 편지를 보내는 데만 써요. 보내기 전에 한 번 더 확인해 주세요.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="shell"><span>2027 NEW YEAR LETTER</span><span>궁금한 점은 링크를 보낸 사람에게 물어봐 주세요.</span></div>
+  </footer>
+</main>
+
+<script src="https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

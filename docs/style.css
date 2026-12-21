@@ -11,6 +11,7 @@
   --sans: 'Noto Sans KR', system-ui, sans-serif;
   --hand: 'Gaegu', 'Noto Sans KR', cursive;
   --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --bar-h: calc(76px + env(safe-area-inset-bottom, 0px));   /* 하단 바 높이(app.js가 실제 높이로 고침) */
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -49,9 +50,10 @@ button, input, textarea { font: inherit; color: inherit; }
 #start { display: block; margin-top: 28px; }
 .closed { margin: 26px 0 0; font-size: 15px; line-height: 1.7; border-left: 2px solid var(--red); padding-left: 12px; }
 
-.scene { position: relative; width: 300px; height: 220px; margin-top: 24px; }
+/* 낙서(34:181)와 말풍선(14:124): 390 화면에서 낙서 x 34, 말풍선은 낙서 기준 (180, -74) */
+.scene { position: relative; width: 300px; height: 220px; margin: 24px 0 0 calc(50% - 161px); }
 .desk { display: block; width: 300px; height: 220px; }
-.bubble { position: absolute; left: 150px; top: -74px; width: 150px; height: 130px; }
+.bubble { position: absolute; left: 180px; top: -74px; width: 150px; height: 130px; }
 .bubble .cloud { position: absolute; left: 30px; top: 0; overflow: visible; }
 .bubble .trail { position: absolute; left: 12px; top: 92px; overflow: visible; }
 .bubble path, .bubble circle { fill: var(--paper-50); stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
@@ -61,7 +63,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .faces img:nth-child(3) { animation-delay: 3.2s; }
 .faces img:nth-child(4) { animation-delay: 4.8s; }
 
-.peek { position: absolute; left: 50%; bottom: -84px; width: min(100% - 32px, 440px); height: 220px; transform: translateX(-50%) rotate(-2deg);
+.peek { position: absolute; left: 50%; bottom: -84px; width: min(100% - 32px, 440px); height: 220px; transform: translateX(-50%) rotate(2deg);
   background: var(--paper-50); border: 1px solid var(--edge); border-radius: 2px; box-shadow: 4px 4px 0 var(--edge); padding: 20px; }
 .peek .to-label { display: block; margin-top: 12px; }
 
@@ -136,6 +138,86 @@ hr.dash { border: 0; border-top: 1px dashed var(--edge); margin: 24px 0 0; }
 .done-copy { padding: 48px 8px 0; }
 
 .foot { border-top: 1px solid var(--edge); padding: 24px 0 36px; font-size: 13px; color: var(--ink-600); }
+
+/* 완료: 봉투가 앞면으로 돌아오고 소인이 찍힌 뒤 문구가 나타남 (마무리 ⑤) */
+.envelope-sent.flip-in { animation: flip-in .4s var(--ease-out); }
+.done-copy.is-waiting { opacity: 0; }
+.done-copy.fade-in { animation: enter-fade .5s ease-out; }
+
+/* ---------- 10. 모바일 하단 고정 바 (Figma 19:89 · 19:91 · 19:94) ---------- */
+/* 넓은 화면(720px 이상)은 바 없이 본문 안 버튼 그대로. */
+@media (max-width: 719.98px) {
+  .cta-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--paper); border-top: 1px solid var(--edge);
+    padding: 12px 0 calc(12px + env(safe-area-inset-bottom, 0px)); animation: bar-in .26s var(--ease-out); transition: transform .4s ease-in; }
+  .cta-inner { width: min(100% - 32px, 440px); margin-inline: auto; display: flex; flex-direction: column; gap: 8px; }
+  .cta-bar #start { width: 100%; margin: 0; padding: 16px 20px; font-size: 16px; }
+  .cta-bar .error { margin: 0; }
+  /* 단계 전환 중에는 바가 섹션과 함께 움직이지 않도록, 전환이 끝난 뒤 아래에서 올라온다 */
+  .step.enter-up .cta-bar, .step.enter-down .cta-bar { animation-delay: .44s; animation-fill-mode: backwards; }
+  /* 키보드: 글 쓰는 칸에 커서가 있는 동안 숨김 */
+  .kb-open .cta-bar { display: none; }
+  /* 저장 성공 뒤 접어 넣기 연출: 바가 내려감 */
+  .is-sealing .cta-bar { transform: translateY(110%); }
+
+  /* 본문 아래에 바 높이만큼 여백(마지막 내용이 바에 가리지 않게) */
+  body[data-step="intro"]:not(.is-closed), body[data-step="form"] { padding-bottom: var(--bar-h); }
+  /* 첫 화면 봉투(.peek)는 바 위로 100px 보이게 */
+  body:not(.is-closed) .step-intro { padding-bottom: calc(var(--bar-h) + 110px); }
+  body:not(.is-closed) .peek { bottom: calc(var(--bar-h) - 126px); }
+}
+@keyframes bar-in { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes flip-in { from { transform: perspective(900px) rotateY(-90deg); } to { transform: none; } }
+
+/* ---------- 마무리 · 봉투에 담기 (Figma 22:125, 약 5초 — 노바 12/21 「너무 빠르다」로 2.6초에서 늘림) ---------- */
+/* 무대는 Figma 390×844 프레임의 y 200~620을 옮긴 390×420. 좌표 = Figma 프레임 좌표 - (0, 200). */
+.fx { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; overflow: hidden;
+  background-color: rgba(245, 240, 230, 0); transition: background-color .6s ease-out, opacity .3s; }
+.fx-stage { position: relative; flex: none; width: 390px; height: 420px; transform: scale(var(--fx-scale, 1)); }
+.fx-part, .fx-closed { position: absolute; display: block; max-width: none; opacity: 0; }
+
+/* 봉투 부품 — 손그림판(22:125). AI판 A~D(28:181~184)로 바꿀 때는 assets/seal/ 파일과 이 블록의 위치·크기만 바꾼다. */
+.part-letter   { left: 32.5px; top: 36px;  width: 312px; height: 341px; z-index: 6; }  /* ① 편지지 (글은 .fx-lines) */
+.part-c        { left: 30px;   top: 50px;  width: 340px; height: 212px; z-index: 5; }  /* C 세 번 접히는 편지지 */
+.part-d        { left: 55px;   top: 130px; width: 280px; height: 112px; z-index: 2; }  /* D 접힌 편지지 (③ 자리) */
+.part-a-back   { left: 30px;   top: 62px;  width: 330px; height: 334px; z-index: 1; }  /* A 봉투 뒷면 · 덮개 열림 */
+.part-a-pocket { left: 30px;   top: 62px;  width: 330px; height: 334px; z-index: 3; }  /* A 앞주머니 (편지지를 덮는 층) */
+.fx-closed     { left: 14.4px; top: 130px; width: 350px; height: 240px; z-index: 4; }  /* B 닫힌 봉투 묶음 */
+.part-b-back   { left: 0;      top: 0;     width: 350px; height: 240px; }               /* B 봉투 뒷면 · 덮개 닫힘 */
+.part-b-seal   { left: 132.6px; top: 107.9px; width: 64px; height: 64px; }              /* B 실링 「민」 */
+
+.part-letter img { display: block; width: 312px; height: 341px; }
+.fx-lines { position: absolute; left: 53px; top: 34px; width: 226px; transform: rotate(2deg); transform-origin: 0 0; color: var(--ink); }
+.fx-lines p { margin: 0; height: 38px; line-height: 38px; font-weight: 700; font-size: 19px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fx-lines .fx-name { font-size: 24px; }
+.fx-lines .fx-label { font-size: 15px; opacity: .6; }
+
+/* ① 0~1.2초: 바가 내려가고 폼이 흐려지며 쓴 내용이 편지지 한 장으로 모임 */
+.fx.s1 { background-color: rgba(245, 240, 230, .86); }
+.part-letter { transform: translateY(24px) scale(.94); transition: opacity .5s .15s, transform .6s .15s var(--ease-out); }
+.fx.s1 .part-letter { opacity: 1; transform: none; }
+/* ② 1.2~2.2초: 세 번 접혀 작아지고, 아래에서 봉투 뒷면(덮개 열림)이 올라옴 */
+.fx.s2 { background-color: var(--paper); }
+.fx.s2 .part-letter { opacity: 0; transform: translateY(-8px) scaleY(.62); transform-origin: 50% 30%; transition: opacity .35s, transform .4s ease-in; }
+.part-c { transform-origin: 50% 60%; transition: opacity .3s, transform .4s ease-in; }
+.fx.s2 .part-c { opacity: 1; }
+.fx.s2b .part-c { opacity: 0; transform: scaleY(.5); }
+.part-a-back, .part-a-pocket { opacity: 1; transform: translateY(120vh); transition: transform .8s var(--ease-out), opacity .3s; }
+.fx.s2 .part-a-back, .fx.s2 .part-a-pocket { transform: translateY(298px); }   /* Figma ② 자리(y 560) */
+.part-d { transform: translate(5px, -30px) scaleY(.7); transition: opacity .3s, transform .35s var(--ease-out); }
+.fx.s2b .part-d { opacity: 1; transform: translate(5px, -30px); }
+/* ③ 2.2~2.95초: 봉투가 마저 올라오고, 접힌 편지지가 봉투 속으로 미끄러져 들어감 */
+.fx.s3 .part-a-back, .fx.s3 .part-a-pocket { transform: none; transition: transform .5s cubic-bezier(.4, 0, .2, 1); }
+.fx.s3 .part-d { transform: translateY(44px); transition: transform .65s cubic-bezier(.5, 0, .3, 1); }
+/* ④ 2.95~4.0초: 덮개가 닫히고(실링), 봉투가 뒤집히며 위로 올라감 */
+.fx.s4 .part-a-back, .fx.s4 .part-a-pocket, .fx.s4 .part-d { opacity: 0; transition: opacity .3s; }
+.fx-closed { transform: scaleY(1.04); transition: opacity .3s, transform .45s ease-in; }
+.fx-closed .fx-part { opacity: 1; }
+.fx-closed .part-b-seal { opacity: 0; transform: scale(1.6); transition: opacity .2s .2s, transform .35s .2s var(--ease-out); }
+.fx.s4 .fx-closed { opacity: 1; transform: none; }
+.fx.s4 .part-b-seal { opacity: 1; transform: none; }
+.fx.s4b .fx-closed { transform: perspective(900px) translateY(-120px) rotateY(90deg); }
+/* ⑤ 4.0~5.3초: 완료 화면 봉투 앞면으로 넘어가며 이 층은 사라짐 */
+.fx.is-out { opacity: 0; }
 
 /* ---------- 단계 전환 (1. 봉투가 올라옴) ---------- */
 .step.enter-up { animation: enter-up .42s var(--ease-out); }

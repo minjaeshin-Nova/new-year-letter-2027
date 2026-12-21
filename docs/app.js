@@ -23,16 +23,54 @@
     errorBox.hidden = !msg;
   }
 
+  // ---------- 10. 모바일 하단 고정 바 ----------
+  // 좁은 화면(720px 미만)에서만 바가 화면 아래에 붙는다(style.css와 같은 기준).
+  var barMq = window.matchMedia("(max-width: 719.98px)");
+  var inBar = function () { return barMq.matches; };
+
+  // 본문 아래 여백과 첫 화면 봉투 위치가 바의 실제 높이(오류 문구·홈 바 포함)를 따르게 한다.
+  function syncBarHeight() {
+    var bar = document.querySelector(".step:not([hidden]) .cta-bar");
+    if (!bar || !inBar() || !bar.offsetHeight) return;
+    document.documentElement.style.setProperty("--bar-h", bar.offsetHeight + "px");
+  }
+  if (window.ResizeObserver) {
+    var ro = new ResizeObserver(syncBarHeight);
+    document.querySelectorAll(".cta-bar").forEach(function (b) { ro.observe(b); });
+  }
+
+  // 키보드: 글 쓰는 칸에 커서가 있는 동안 바를 숨기고, 빠지면 다시 보인다.
+  function isTextField(el) {
+    return !!el && (el.tagName === "TEXTAREA" || (el.tagName === "INPUT" && !/^(checkbox|radio|button|submit|hidden)$/.test(el.type)));
+  }
+  document.addEventListener("focusin", function (e) {
+    if (isTextField(e.target)) document.body.classList.add("kb-open");
+  });
+  document.addEventListener("focusout", function () {
+    setTimeout(function () {
+      if (!isTextField(document.activeElement)) document.body.classList.remove("kb-open");
+    }, 0);
+  });
+
+  // 문제 칸 보여 주기: 바가 있으면 키보드를 띄우지 않고 그 칸으로 스크롤만(오류 문구가 바 안에 보이도록),
+  // 넓은 화면은 지금처럼 그 칸에 커서를 둔다.
+  function revealProblem(input, box) {
+    if (inBar()) (box || input).scrollIntoView({ block: "center", behavior: reduceMotion ? "auto" : "smooth" });
+    else input.focus();
+  }
+
   // ---------- 단계 전환 ----------
   var steps = { intro: $("step-intro"), form: $("step-form"), done: $("done") };
 
   function go(name, anim, focusId) {
     Object.keys(steps).forEach(function (k) { steps[k].hidden = k !== name; });
+    document.body.setAttribute("data-step", name);
     var el = steps[name];
     el.classList.remove("enter-up", "enter-down", "enter-fade");
     if (anim && !reduceMotion) { void el.offsetWidth; el.classList.add(anim); }
     window.scrollTo(0, 0);
     if (focusId) $(focusId).focus({ preventScroll: true });
+    syncBarHeight();
   }
 
   $("start").addEventListener("click", function () {
@@ -41,7 +79,7 @@
   });
   $("back").addEventListener("click", function () { history.back(); });
   window.addEventListener("popstate", function () {
-    if (!steps.done.hidden) return;          // 완료 뒤에는 그대로 둔다
+    if (sealing || !steps.done.hidden) return;   // 봉투에 담는 중·완료 뒤에는 그대로 둔다
     go("intro", "enter-down", "start");
   });
 
@@ -50,6 +88,8 @@
     $("start").hidden = true;
     $("deadline").hidden = true;
     $("closed").hidden = false;
+    document.body.classList.add("is-closed");
+    $("start").closest(".cta-bar").hidden = true;
   }
 
   function formatDeadline(iso) {
@@ -137,24 +177,81 @@
   });
   $("consent").addEventListener("change", function () { clearEmpty($("consent").parentNode); });
 
-  // ---------- 제출 ----------
-  function stampAndFinish(payload) {
-    var mark = document.querySelector("#envelope .postmark");
-    var done = function () {
-      $("done-name").textContent = payload.name.trim() + " 님";
-      var digits = payload.postal_code.split("");
-      document.querySelectorAll("#done-postal .pbox").forEach(function (b, i) { b.textContent = digits[i] || ""; });
-      history.replaceState({ step: "done" }, "");
-      go("done", "enter-fade", "done-title");
-    };
-    if (reduceMotion) { done(); return; }
-    mark.classList.add("stamping");
-    $("envelope").classList.add("bump");
-    setTimeout(done, 1100);
+  // ---------- 완료 ----------
+  // animate=false(동작 줄이기)면 소인이 찍힌 완료 화면으로 바로 간다.
+  function finish(payload, animate) {
+    $("done-name").textContent = payload.name.trim() + " 님";
+    var digits = payload.postal_code.split("");
+    document.querySelectorAll("#done-postal .pbox").forEach(function (b, i) { b.textContent = digits[i] || ""; });
+    history.replaceState({ step: "done" }, "");
+    var env = document.querySelector("#done .envelope-sent");
+    var mark = env.querySelector(".postmark");
+    var copy = document.querySelector("#done .done-copy");
+    if (!animate) {
+      mark.classList.add("is-on");
+      go("done", null, "done-title");
+      return;
+    }
+    copy.classList.add("is-waiting");
+    go("done", null, "done-title");
+    env.classList.add("flip-in");                       // 봉투가 앞면으로 돌아옴
+    setTimeout(function () {                            // 6. 소인 쾅
+      env.classList.remove("flip-in");
+      mark.classList.add("stamping");
+      env.classList.add("bump");
+    }, 420);
+    setTimeout(function () {                            // 「고마워요.」 문구
+      copy.classList.remove("is-waiting");
+      copy.classList.add("fade-in");
+    }, 800);
   }
 
+  // ---------- 6. 마무리: 봉투에 담기 · 접어 넣기 (Figma 22:125) ----------
+  // 저장에 성공한 뒤에만 쓴다. 편지지 글은 textContent로만 넣는다.
+  var fx = $("fx");
+  var sealing = false;
+  var SCENES = [
+    [0, "s1"],      // ① 편지지로 모임
+    [1200, "s2"],   // ② 세 번 접힘 · 봉투 올라옴
+    [1650, "s2b"],
+    [2200, "s3"],   // ③ 봉투에 쏙
+    [2950, "s4"],   // ④ 덮개 닫힘 · 실링
+    [3550, "s4b"],  //    뒤집히며 위로
+  ];
+  var FRONT_AT = 4000;  // ⑤ 앞면 · 소인(완료 화면에서 이어짐, 문구까지 약 5.3초)
+
+  function sealAndFinish(payload) {
+    if (reduceMotion) { finish(payload, false); return; }
+    sealing = true;
+    var line = function (k, text) { fx.querySelector('[data-line="' + k + '"]').textContent = text; };
+    line("name", payload.name.trim() + " 님");
+    line("address", payload.address.trim());
+    line("detail", payload.address_detail.trim());
+    line("postal", "우편번호 " + payload.postal_code);
+    line("note", payload.note.trim());
+    var scale = Math.min(1, window.innerWidth / 390, (window.innerHeight - 32) / 420);
+    fx.style.setProperty("--fx-scale", scale.toFixed(3));
+    fx.className = "fx";
+    fx.hidden = false;
+    document.body.classList.add("is-sealing");
+    void fx.offsetWidth;
+    SCENES.forEach(function (sc) { setTimeout(function () { fx.classList.add(sc[1]); }, sc[0]); });
+    setTimeout(function () {
+      finish(payload, true);
+      fx.classList.add("is-out");
+      setTimeout(function () {
+        fx.hidden = true;
+        fx.className = "fx";
+        document.body.classList.remove("is-sealing");
+        sealing = false;
+      }, 350);
+    }, FRONT_AT);
+  }
+
+  // ---------- 제출 ----------
   form.addEventListener("submit", function (e) {
     e.preventDefault();
+    if (sealing) return;
     showError("");
 
     var payload = {
@@ -178,18 +275,19 @@
     if (empty.length) {
       empty.forEach(function (el) { markEmpty(el === postal ? postal.parentNode : el); });
       showError(MESSAGES.required);
-      empty[0].focus();
+      revealProblem(empty[0], empty[0] === postal ? postal.closest(".field") : null);
       return;
     }
     if (!/^\d{5}$/.test(payload.postal_code)) {
       markEmpty(postal.parentNode);
       showError("우편번호는 숫자 5자리예요. 주소 찾기로 넣어 주세요.");
-      postal.focus();
+      revealProblem(postal, postal.closest(".field"));
       return;
     }
     if (!payload.consent) {
       markEmpty($("consent").parentNode);
       showError("동의 칸에 체크해야 편지를 보낼 수 있어요.");
+      revealProblem($("consent"), $("consent").parentNode);
       return;
     }
     if (!ENDPOINT) {
@@ -204,7 +302,7 @@
     fetch(ENDPOINT, { method: "POST", body: JSON.stringify(payload) })
       .then(function (r) { return r.json(); })
       .then(function (res) {
-        if (res && res.ok) { stampAndFinish(payload); return; }
+        if (res && res.ok) { sealAndFinish(payload); return; }
         if (res && res.code === "closed") { showClosed(); return; }
         showError((res && (MESSAGES[res.code] || res.error)) || "저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.");
       })

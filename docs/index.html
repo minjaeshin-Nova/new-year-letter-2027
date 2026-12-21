@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>새해 편지 보낼게요</title>
   <meta name="description" content="민재가 손으로 쓴 새해 인사를 우편으로 보내 드려요. 받을 주소를 알려 주세요.">
   <meta name="robots" content="noindex">
@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-step="intro">
 <main class="stage">
 
   <!-- 1단계: 첫 화면 -->
@@ -27,7 +27,12 @@
         <span class="deadline" id="deadline" hidden></span>
         <svg class="scribble" viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5 C40 2 80 6 120 4 S180 3 198 5"/></svg>
       </p>
-      <button class="btn btn-ink" type="button" id="start">주소 알려 주기</button>
+      <!-- 하단 바(Figma 19:89): 좁은 화면에서는 화면 아래에 고정, 넓은 화면(720px 이상)은 본문 안 버튼 -->
+      <div class="cta-bar">
+        <div class="cta-inner">
+          <button class="btn btn-ink" type="button" id="start">주소 알려 주기</button>
+        </div>
+      </div>
       <p class="closed" id="closed" hidden>신청이 끝났어요. 주소를 바꾸거나 더할 일은 민재에게 직접 알려 주세요.</p>
     </div>
 
@@ -65,9 +70,7 @@
       <div class="envelope" id="envelope">
         <div class="envelope-head">
           <div><span class="from-label">보내는 사람</span><span class="hand from-name">민재</span></div>
-          <span class="stamp-slot">우표
-            <svg class="postmark" viewBox="0 0 168 92" width="168" height="92" aria-hidden="true"><use href="#postmark"/></svg>
-          </span>
+          <span class="stamp-slot">우표</span>
         </div>
         <p class="when">12월 27~29일에 부쳐요.</p>
 
@@ -127,8 +130,13 @@
             </span>
           </label>
 
-          <p class="error" id="error" role="alert" hidden></p>
-          <button class="btn btn-ink btn-block" type="submit" id="submit">주소 보내기</button>
+          <!-- 하단 바(Figma 19:91 · 19:94): 오류 문구는 버튼 바로 위 -->
+          <div class="cta-bar">
+            <div class="cta-inner">
+              <p class="error" id="error" role="alert" hidden></p>
+              <button class="btn btn-ink btn-block" type="submit" id="submit">주소 보내기</button>
+            </div>
+          </div>
         </form>
       </div>
     </div>
@@ -141,7 +149,7 @@
         <div class="envelope-head">
           <div><span class="from-label">보내는 사람</span><span class="hand from-name">민재</span></div>
           <span class="stamp-slot">우표
-            <svg class="postmark is-on" viewBox="0 0 168 92" width="168" height="92" aria-hidden="true"><use href="#postmark"/></svg>
+            <svg class="postmark" viewBox="0 0 168 92" width="168" height="92" aria-hidden="true"><use href="#postmark"/></svg>
           </span>
         </div>
         <p class="to-label">받는 사람</p>
@@ -161,7 +169,34 @@
   <footer class="col foot">궁금한 점은 민재에게 물어봐 주세요.</footer>
 </main>
 
-<!-- 소인 그림(제출 성공 때 우표 자리에 찍힘) -->
+<!-- 마무리 · 봉투에 담기(접어 넣기, Figma 22:125). 저장 성공 뒤에만, 동작 줄이기면 건너뜀.
+     부품 그림은 assets/seal/ — 손그림판. AI판 A~D(Figma 28:181~184)로 바꿀 때는 파일과 style.css 「봉투 부품」 블록의 위치·크기만 바꾼다.
+     A = a-back-open + a-pocket(편지지를 덮는 앞주머니 층) · B = b-back-closed + b-seal · C = c-letter-folding · D = d-letter-folded -->
+<div class="fx" id="fx" aria-hidden="true" hidden>
+  <div class="fx-stage">
+    <img class="fx-part part-a-back" src="assets/seal/a-back-open.svg" width="330" height="334" alt="">
+    <img class="fx-part part-d" src="assets/seal/d-letter-folded.svg" width="280" height="112" alt="">
+    <img class="fx-part part-a-pocket" src="assets/seal/a-pocket.svg" width="330" height="334" alt="">
+    <div class="fx-closed">
+      <img class="fx-part part-b-back" src="assets/seal/b-back-closed.svg" width="350" height="240" alt="">
+      <img class="fx-part part-b-seal" src="assets/seal/b-seal.svg" width="64" height="64" alt="">
+    </div>
+    <img class="fx-part part-c" src="assets/seal/c-letter-folding.svg" width="340" height="212" alt="">
+    <div class="fx-part part-letter">
+      <img src="assets/seal/letter-paper.svg" width="312" height="341" alt="">
+      <div class="fx-lines hand">
+        <p class="fx-name" data-line="name"></p>
+        <p data-line="address"></p>
+        <p data-line="detail"></p>
+        <p data-line="postal"></p>
+        <p data-line="note"></p>
+        <p class="fx-label">— 올해 기억</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 소인 그림(봉투 앞면 우표 자리에 찍힘) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="postmark" viewBox="0 0 168 92">
     <g fill="none" stroke="#C4372C">

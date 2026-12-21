@@ -22,6 +22,11 @@ const shot = async (name, w) => {
   const over = await ev('document.documentElement.scrollWidth - window.innerWidth');
   console.log(`${name}: 높이 ${h}px, 가로 넘침 ${over}px`);
 };
+// 고정 층(하단 바·접어 넣기 연출)은 보이는 화면만 찍는다.
+const view = async (name) => {
+  const r = await send('Page.captureScreenshot', { format: 'png' });
+  writeFileSync(`${outDir}/${name}.png`, Buffer.from(r.data, 'base64'));
+};
 const stub = `(() => { const real = window.fetch; window.fetch = (u, o) => (o && o.method === 'POST') ? new Promise(r => setTimeout(() => r(new Response(JSON.stringify({ ok: true }))), 300)) : real(u, o); })();`;
 try {
   await send('Page.enable');
@@ -39,9 +44,14 @@ try {
     await ev(`(()=>{const s=(i,v)=>{const e=document.getElementById(i);e.value=v;e.dispatchEvent(new Event('input'))};s('name','테스트 화면');s('postal','03154');s('address','서울 종로구 종로 1');s('detail','2층');s('note','같이 본 첫눈');document.getElementById('consent').checked=true;})()`);
     await wait(600);
     await shot(`${w}-2-form-filled`, w);
-    await ev(`document.getElementById('submit').click()`); await wait(450);
-    await shot(`${w}-2-stamping`, w);
-    await wait(1500);
+    // 저장 성공(가짜 응답 0.3초) 뒤 마무리 연출 ①~⑤를 화면 단위로 찍는다.
+    await ev(`document.getElementById('submit').click()`);
+    let t = 0;
+    for (const [ms, tag] of [[900, '1-gather'], [1700, '2-fold'], [2300, '2b-folded'], [3100, '3-in'], [3700, '4-closed'], [4100, '4b-flip'], [5000, '5-stamp'], [6000, '5-done']]) {
+      await wait(ms - t); t = ms;
+      await view(`${w}-fx-${tag}`);
+    }
+    console.log(`[${w}] 연출 뒤 겹층 숨김: ${await ev(`document.getElementById('fx').hidden`)} · 소인 ${await ev(`document.querySelector('#done .postmark').className.baseVal`)}`);
     console.log(`[${w}] 완료 화면: ${await ev(`!document.getElementById('done').hidden`)} · 이름 ${await ev(`document.getElementById('done-name').textContent`)} · 우편번호 ${await ev(`[...document.querySelectorAll('#done-postal .pbox')].map(b=>b.textContent).join('')`)}`);
     await shot(`${w}-3-done`, w);
   }
